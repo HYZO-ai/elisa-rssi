@@ -1,0 +1,954 @@
+{
+"DOMAINS": [
+"Gouvernance",
+"Actifs et données",
+"Identités et accès",
+"Protection technique",
+"Détection et incidents",
+"Continuité",
+"Fournisseurs",
+"Personnel"
+],
+"REGULATORY_CATALOG": {
+"nis2": [
+[
+"NIS2",
+"La direction approuve-t-elle les mesures de gestion des risques cyber et supervise-t-elle leur application ?",
+"NIS2 art.20"
+],
+[
+"NIS2",
+"Une analyse des risques et une politique de sécurité des réseaux et systèmes sont-elles documentées ?",
+"NIS2 art.21(2)(a)"
+],
+[
+"NIS2",
+"Une procédure de gestion des incidents est-elle définie, exercée et documentée ?",
+"NIS2 art.21(2)(b)"
+],
+[
+"NIS2",
+"Les sauvegardes, la reprise après sinistre et la gestion de crise sont-elles organisées et testées ?",
+"NIS2 art.21(2)(c)"
+],
+[
+"NIS2",
+"Les risques cyber des fournisseurs et prestataires directs sont-ils évalués et maîtrisés ?",
+"NIS2 art.21(2)(d)"
+],
+[
+"NIS2",
+"Les acquisitions, développements, maintenances et divulgations de vulnérabilités sont-ils sécurisés ?",
+"NIS2 art.21(2)(e)"
+],
+[
+"NIS2",
+"L’efficacité des mesures de cybersécurité est-elle évaluée périodiquement ?",
+"NIS2 art.21(2)(f)"
+],
+[
+"NIS2",
+"Des formations et mesures d’hygiène cyber sont-elles dispensées au personnel et à la direction ?",
+"NIS2 art.21(2)(g)"
+],
+[
+"NIS2",
+"Les règles de cryptographie et de chiffrement sont-elles définies et appliquées ?",
+"NIS2 art.21(2)(h)"
+],
+[
+"NIS2",
+"Les accès, actifs, ressources humaines et authentifications multifacteurs sont-ils maîtrisés ?",
+"NIS2 art.21(2)(i)-(j)"
+],
+[
+"NIS2",
+"Une alerte précoce sous 24 h et une notification sous 72 h des incidents importants sont-elles prévues ?",
+"NIS2 art.23(4)"
+],
+[
+"NIS2",
+"La procédure prévoit-elle un rapport final dans le délai réglementaire après un incident important ?",
+"NIS2 art.23(4)(d)"
+]
+],
+"dora": [
+[
+"DORA",
+"Un cadre documenté de gestion des risques TIC est-il approuvé et supervisé par l’organe de direction ?",
+"DORA art.5-6"
+],
+[
+"DORA",
+"Les actifs TIC, fonctions critiques et dépendances techniques sont-ils inventoriés et cartographiés ?",
+"DORA art.8"
+],
+[
+"DORA",
+"Les dispositifs de protection, détection, journalisation et gestion des vulnérabilités sont-ils déployés ?",
+"DORA art.9-10"
+],
+[
+"DORA",
+"Les plans de continuité TIC et de réponse et rétablissement sont-ils documentés et testés ?",
+"DORA art.11-12"
+],
+[
+"DORA",
+"Les sauvegardes et objectifs de restauration des fonctions critiques sont-ils définis et éprouvés ?",
+"DORA art.12"
+],
+[
+"DORA",
+"Les incidents TIC sont-ils enregistrés, classifiés et escaladés selon les critères réglementaires ?",
+"DORA art.17-18"
+],
+[
+"DORA",
+"Les incidents TIC majeurs font-ils l’objet des notifications réglementaires requises ?",
+"DORA art.19-20"
+],
+[
+"DORA",
+"Un programme proportionné de tests de résilience opérationnelle numérique est-il maintenu ?",
+"DORA art.24-25"
+],
+[
+"DORA",
+"L’applicabilité des tests avancés TLPT est-elle évaluée et leur réalisation organisée si requise ?",
+"DORA art.26-27"
+],
+[
+"DORA",
+"Un registre actualisé des accords avec les prestataires tiers de services TIC est-il tenu ?",
+"DORA art.28(3)"
+],
+[
+"DORA",
+"Les risques de concentration et de sous-traitance TIC des fonctions critiques sont-ils analysés ?",
+"DORA art.28-29"
+],
+[
+"DORA",
+"Les contrats TIC comportent-ils les clauses de sécurité, audit, accès, continuité et sortie requises ?",
+"DORA art.30"
+]
+]
+},
+"PROFILE": {
+"Organisation et activités": [
+"Quel est le métier principal ?",
+"Quels sont les principaux services rendus ?",
+"Combien de collaborateurs ?",
+"Combien de sites physiques ?",
+"Dans quels pays l’organisation opère-t-elle ?",
+"Y a-t-il une activité 24 h/24 ?",
+"Quel est le coût métier estimé d’une journée d’arrêt ?",
+"Existe-t-il des périodes d’activité critiques ?",
+"Qui valide les investissements de sécurité ?",
+"L’entreprise appartient-elle à un groupe ?"
+],
+"Gouvernance et réglementation": [
+"Un RSSI est-il nommé ?",
+"Un DSI est-il nommé ?",
+"Un DPO est-il nommé ?",
+"Un comité sécurité existe-t-il ?",
+"L’entreprise vise-t-elle une certification ISO 27001 ?",
+"Le périmètre de certification est-il défini ?",
+"Le secteur pourrait-il relever de NIS2 ?",
+"Existe-t-il des audits clients réguliers ?",
+"Une assurance cyber existe-t-elle ?",
+"La direction a-t-elle défini un appétit au risque ?"
+],
+"Infrastructure et réseau": [
+"Combien de postes informatiques ?",
+"Combien de serveurs ?",
+"L’hébergement est-il sur site, cloud ou hybride ?",
+"Combien de datacenters ?",
+"Combien de sites sont interconnectés ?",
+"Un inventaire réseau existe-t-il ?",
+"Un pare-feu protège-t-il chaque accès Internet ?",
+"Des accès VPN sont-ils utilisés ?",
+"Le Wi-Fi invité est-il isolé ?",
+"Le réseau est-il segmenté ?"
+],
+"Identités et utilisateurs": [
+"Quel annuaire d’entreprise est utilisé ?",
+"Une fédération d’identité est-elle utilisée ?",
+"Le MFA est-il activé pour tous ?",
+"Le MFA est-il activé pour les administrateurs ?",
+"Les comptes administrateurs sont-ils séparés ?",
+"Combien de comptes à privilèges ?",
+"Un processus de départ est-il formalisé ?",
+"Des prestataires disposent-ils de comptes ?",
+"Une revue des accès est-elle effectuée ?",
+"Les comptes de service sont-ils documentés ?"
+],
+"Données et applications": [
+"Quelles sont les trois applications les plus critiques ?",
+"Des données de santé sont-elles traitées ?",
+"Des données RH sont-elles traitées ?",
+"Des données bancaires sont-elles traitées ?",
+"Des données clients confidentielles sont-elles traitées ?",
+"Une classification des données existe-t-elle ?",
+"Les données sont-elles chiffrées sur les postes ?",
+"Des applications sont-elles développées en interne ?",
+"Des API sont-elles exposées ?",
+"Des outils d’IA sont-ils utilisés ?"
+],
+"Sécurité opérationnelle": [
+"Un EDR ou antivirus est-il installé ?",
+"Les correctifs sont-ils centralisés ?",
+"Des scans de vulnérabilités sont-ils réalisés ?",
+"Un SOC ou prestataire de surveillance existe-t-il ?",
+"Les journaux sont-ils centralisés ?",
+"Un processus de gestion des incidents existe-t-il ?",
+"Des tests d’intrusion sont-ils réalisés ?",
+"Une formation phishing est-elle organisée ?",
+"Un inventaire des fournisseurs critiques existe-t-il ?",
+"Des équipements industriels OT sont-ils présents ?"
+],
+"Continuité et résilience": [
+"Des sauvegardes sont-elles automatisées ?",
+"Des copies de sauvegarde sont-elles hors ligne ou immuables ?",
+"Quand a eu lieu le dernier test de restauration ?",
+"Un PCA est-il documenté ?",
+"Un PRA est-il documenté ?",
+"Les objectifs RTO sont-ils définis ?",
+"Les objectifs RPO sont-ils définis ?",
+"Un exercice de crise a-t-il été réalisé ?",
+"Un site de secours existe-t-il ?",
+"Les dépendances télécoms sont-elles connues ?"
+]
+},
+"kinds": [
+"Site",
+"Datacenter",
+"Cloud",
+"Réseau",
+"Pare-feu",
+"Routeur",
+"Switch",
+"Serveur",
+"AD / IAM",
+"Poste",
+"Application",
+"Base de données",
+"Sauvegarde",
+"Fournisseur",
+"OT / industriel",
+"Autre"
+],
+"MAP_ICONS": [
+"▣",
+"▤",
+"▥",
+"▦",
+"◈",
+"⬡",
+"☁",
+"⌘",
+"⚙",
+"▰",
+"◉",
+"◆",
+"●",
+"▲",
+"■",
+"★",
+"⚑",
+"⌂",
+"▧",
+"▨",
+"🖥",
+"💻",
+"🖨",
+"🗄",
+"📡",
+"🔒",
+"🛡",
+"🔑",
+"🌐",
+"📶",
+"📁",
+"💾",
+"🧱",
+"📱",
+"🔌",
+"🔋",
+"📷",
+"⚡",
+"🧰",
+"🛰",
+"🗃",
+"📦",
+"🔐",
+"🖧",
+"☷",
+"⚙️",
+"🔎",
+"🚨",
+"🖲",
+"📊",
+"🕸",
+"☁️",
+"🛜",
+"🧑‍💻",
+"🖥️",
+"🛡️",
+"🗝",
+"🧯",
+"📟",
+"🖱",
+"🖨️",
+"📨",
+"🔏",
+"🧬",
+"🔭",
+"⚠",
+"🪪",
+"🏢",
+"🏭",
+"🗼",
+"🌩",
+"🔀",
+"📂",
+"💿"
+],
+"CONTROL_ADVICE": {
+"Politique de sécurité approuvée et communiquée": "Rédiger une PSSI validée par la direction, diffuser les règles aux équipes et organiser une revue annuelle.",
+"Périmètre SMSI défini et documenté": "Délimiter les sites, activités, applications, données et tiers inclus dans le SMSI ; documenter les interfaces et exclusions.",
+"Méthode de gestion des risques formalisée": "Définir critères de gravité et acceptation, ateliers métiers, scénarios et plan de traitement ; utiliser EBIOS RM selon le contexte.",
+"Responsabilités et rôles de sécurité définis": "Nommer les propriétaires d’actifs et de risques, clarifier RSSI/DSI/DPO et formaliser les arbitrages.",
+"Inventaire des actifs maintenu": "Rapprocher cartographie, inventaire matériel, annuaires, cloud et contrats ; nommer un propriétaire par actif.",
+"Classification des informations appliquée": "Définir une grille de sensibilité et des règles de stockage, accès, transmission et destruction.",
+"Règles de partage des données définies": "Identifier les échanges internes/externes, imposer les canaux approuvés et contrôler les destinataires.",
+"Durées de conservation et destruction encadrées": "Établir les durées par catégorie, la purge et la destruction vérifiable avec les métiers et le DPO.",
+"Processus arrivée-mobilité-départ appliqué": "Formaliser les demandes d’accès, validation hiérarchique et suppression des droits au départ.",
+"MFA sur les accès sensibles": "Recenser accès distants, administrateurs et applications critiques ; activer le MFA et contrôler les comptes exclus.",
+"Comptes privilégiés distincts et maîtrisés": "Séparer les comptes d’administration, réduire les privilèges et tracer les sessions sensibles.",
+"Revue périodique des habilitations": "Faire valider les droits par les responsables métiers, retirer les accès obsolètes et conserver les preuves.",
+"Gestion des correctifs et vulnérabilités": "Définir un calendrier de scans, des délais de correction par criticité et un circuit d’exception documenté.",
+"Configuration sécurisée des postes et serveurs": "Établir des configurations de référence, désactiver les services inutiles et vérifier les écarts.",
+"Segmentation et contrôle des flux": "Documenter les zones et flux autorisés, appliquer le moindre privilège réseau et revoir les règles de filtrage.",
+"Protection des postes contre les logiciels malveillants": "Déployer une protection supervisée, vérifier la couverture et tester les alertes.",
+"Journalisation des événements de sécurité": "Définir les événements prioritaires, centraliser les journaux et protéger leur intégrité.",
+"Surveillance et traitement des alertes": "Définir les seuils, astreintes, procédures de qualification et indicateurs de traitement.",
+"Procédure de réponse aux incidents": "Écrire une procédure d’alerte, qualification, confinement, preuve, notification et retour d’expérience.",
+"Exercice de gestion de crise réalisé": "Planifier un exercice sur un scénario réaliste, avec direction, IT, métiers et communication.",
+"Sauvegardes régulières des données critiques": "Recenser les données prioritaires, définir fréquence, rétention et séparation des sauvegardes.",
+"Tests de restauration documentés": "Tester la restauration de plusieurs services représentatifs et consigner durée, intégrité et écarts.",
+"Objectifs RTO/RPO définis avec les métiers": "Conduire une analyse d’impact métier et faire approuver les objectifs de reprise.",
+"Plan de continuité testé": "Rédiger les procédures de continuité, tester les dépendances et mettre à jour les plans après exercice.",
+"Inventaire des prestataires critiques": "Recenser fournisseurs et sous-traitants, services dépendants et interlocuteurs de crise.",
+"Évaluation des risques fournisseurs": "Qualifier la criticité, demander les garanties de sécurité et planifier les réévaluations.",
+"Exigences de sécurité contractualisées": "Prévoir sécurité, notification d’incident, audit, réversibilité et restitution/destruction des données.",
+"Accès des tiers contrôlés": "Limiter les accès prestataires dans le temps, appliquer MFA et traçabilité et supprimer les accès inutiles."
+},
+"DOMAIN_KINDS": {
+"Identités et accès": [
+"AD / IAM",
+"Cloud",
+"Pare-feu",
+"Serveur"
+],
+"Protection technique": [
+"OT / industriel",
+"Pare-feu",
+"Poste",
+"Routeur",
+"Réseau",
+"Serveur",
+"Switch"
+],
+"Détection et incidents": [
+"AD / IAM",
+"Cloud",
+"Pare-feu",
+"Serveur"
+],
+"Continuité": [
+"Cloud",
+"Datacenter",
+"Sauvegarde",
+"Serveur"
+],
+"Fournisseurs": [
+"Cloud",
+"Fournisseur"
+],
+"Actifs et données": [
+"Application",
+"Base de données",
+"Cloud",
+"Serveur"
+],
+"Personnel": [
+"AD / IAM",
+"Poste"
+],
+"Gouvernance": []
+},
+"CATALOG": [
+[
+"Gouvernance",
+"Politique de sécurité approuvée et communiquée",
+"ISO 5.2 / A.5.1"
+],
+[
+"Gouvernance",
+"Périmètre SMSI défini et documenté",
+"ISO 4.3"
+],
+[
+"Gouvernance",
+"Méthode de gestion des risques formalisée",
+"ISO 6.1.2 / EBIOS RM"
+],
+[
+"Gouvernance",
+"Responsabilités et rôles de sécurité définis",
+"ISO 5.3 / A.5.2"
+],
+[
+"Actifs et données",
+"Inventaire des actifs maintenu",
+"ISO A.5.9 / ANSSI hygiène"
+],
+[
+"Actifs et données",
+"Classification des informations appliquée",
+"ISO A.5.12"
+],
+[
+"Actifs et données",
+"Règles de partage des données définies",
+"ISO A.5.14"
+],
+[
+"Actifs et données",
+"Durées de conservation et destruction encadrées",
+"ISO A.8.10"
+],
+[
+"Identités et accès",
+"Processus arrivée-mobilité-départ appliqué",
+"ISO A.5.18"
+],
+[
+"Identités et accès",
+"MFA sur les accès sensibles",
+"ISO A.8.5 / ANSSI hygiène"
+],
+[
+"Identités et accès",
+"Comptes privilégiés distincts et maîtrisés",
+"ISO A.8.2"
+],
+[
+"Identités et accès",
+"Revue périodique des habilitations",
+"ISO A.5.18"
+],
+[
+"Protection technique",
+"Gestion des correctifs et vulnérabilités",
+"ISO A.8.8 / ANSSI hygiène"
+],
+[
+"Protection technique",
+"Configuration sécurisée des postes et serveurs",
+"ISO A.8.9"
+],
+[
+"Protection technique",
+"Segmentation et contrôle des flux",
+"ISO A.8.20–8.22"
+],
+[
+"Protection technique",
+"Protection des postes contre les logiciels malveillants",
+"ISO A.8.7"
+],
+[
+"Détection et incidents",
+"Journalisation des événements de sécurité",
+"ISO A.8.15"
+],
+[
+"Détection et incidents",
+"Surveillance et traitement des alertes",
+"ISO A.8.16"
+],
+[
+"Détection et incidents",
+"Procédure de réponse aux incidents",
+"ISO A.5.24–5.26"
+],
+[
+"Détection et incidents",
+"Exercice de gestion de crise réalisé",
+"ISO A.5.29"
+],
+[
+"Continuité",
+"Sauvegardes régulières des données critiques",
+"ISO A.8.13"
+],
+[
+"Continuité",
+"Tests de restauration documentés",
+"ISO A.8.13"
+],
+[
+"Continuité",
+"Objectifs RTO/RPO définis avec les métiers",
+"ISO A.5.30"
+],
+[
+"Continuité",
+"Plan de continuité testé",
+"ISO A.5.29–5.30"
+],
+[
+"Fournisseurs",
+"Inventaire des prestataires critiques",
+"ISO A.5.19"
+],
+[
+"Fournisseurs",
+"Évaluation des risques fournisseurs",
+"ISO A.5.21"
+],
+[
+"Fournisseurs",
+"Exigences de sécurité contractualisées",
+"ISO A.5.20"
+],
+[
+"Fournisseurs",
+"Accès des tiers contrôlés",
+"ISO A.5.19"
+],
+[
+"Personnel",
+"Charte informatique remise aux collaborateurs",
+"ISO A.5.10 / A.6.3"
+],
+[
+"Personnel",
+"Sensibilisation régulière à la cybersécurité",
+"ISO A.6.3"
+],
+[
+"Personnel",
+"Télétravail encadré",
+"ISO A.6.7"
+],
+[
+"Personnel",
+"Utilisation des outils IA encadrée",
+"ISO A.5.10 / A.5.23"
+],
+[
+"Gouvernance",
+"La direction valide-t-elle annuellement les objectifs de cybersécurité ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Un budget sécurité est-il identifié ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Un comité sécurité se réunit-il régulièrement ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Les décisions et risques acceptés sont-ils tracés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Existe-t-il un registre des obligations légales et contractuelles ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Un programme d’audit interne est-il prévu ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Les résultats des audits sont-ils suivis ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Les objectifs de sécurité sont-ils mesurables ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Les nouveaux projets font-ils l’objet d’une revue sécurité ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Gouvernance",
+"Les dérogations disposent-elles d’une date d’expiration ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les applications critiques ont-elles un propriétaire métier ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les données personnelles sont-elles localisées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les actifs cloud sont-ils inventoriés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les équipements réseau sont-ils inventoriés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les flux de données externes sont-ils connus ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Une cartographie des dépendances métier existe-t-elle ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les supports amovibles sont-ils encadrés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les règles de destruction des données sont-elles définies ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"Les partages publics sont-ils surveillés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Actifs et données",
+"La confidentialité des informations RH est-elle encadrée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les comptes dormants sont-ils désactivés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les comptes de service sont-ils inventoriés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les comptes administrateurs sont-ils nominatifs ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les accès prestataires ont-ils une date de fin ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Le MFA est-il déployé sur la messagerie ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Le MFA est-il déployé sur les VPN ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les droits sont-ils retirés au départ d’un collaborateur ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les accès aux données RH sont-ils revus ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les mots de passe sont-ils gérés de manière sécurisée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Identités et accès",
+"Les tentatives de connexion suspectes sont-elles détectées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les systèmes non supportés sont-ils identifiés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les correctifs critiques sont-ils priorisés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Un outil de protection des terminaux est-il déployé ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les configurations des pare-feux sont-elles sauvegardées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les règles de pare-feu sont-elles revues ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les postes sont-ils chiffrés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les services exposés sur Internet sont-ils inventoriés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les interfaces d’administration sont-elles isolées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les vulnérabilités sont-elles suivies jusqu’à correction ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Protection technique",
+"Les environnements de test sont-ils séparés de la production ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Un canal de signalement est-il connu des employés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les incidents sont-ils enregistrés dans un registre ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les journaux des systèmes critiques sont-ils centralisés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les horloges des systèmes sont-elles synchronisées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les alertes de sécurité ont-elles un responsable ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les incidents font-ils l’objet d’un retour d’expérience ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Un scénario ransomware a-t-il été exercé ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les contacts de crise sont-ils à jour ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les preuves numériques sont-elles préservées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Détection et incidents",
+"Les délais de notification applicables sont-ils documentés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Une analyse d’impact métier est-elle réalisée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les applications critiques ont-elles un RTO ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les données critiques ont-elles un RPO ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les sauvegardes sont-elles isolées de la production ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les sauvegardes sont-elles protégées contre l’effacement ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Une restauration complète a-t-elle été testée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Un annuaire de crise hors ligne existe-t-il ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Le scénario de perte d’un site est-il étudié ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les prestataires critiques sont-ils inclus dans le PCA ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Continuité",
+"Les plans de reprise sont-ils mis à jour après changement ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les fournisseurs critiques sont-ils identifiés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Une évaluation de sécurité précède-t-elle les achats critiques ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les contrats prévoient-ils la notification des incidents ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les accès techniques des fournisseurs sont-ils tracés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"La réversibilité des services cloud est-elle prévue ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les sous-traitants des fournisseurs sont-ils connus ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les certifications annoncées sont-elles vérifiées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les transferts internationaux de données sont-ils évalués ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"Les comptes fournisseurs sont-ils désactivés en fin de mission ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Fournisseurs",
+"La continuité des fournisseurs est-elle évaluée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Une sensibilisation est-elle prévue à l’arrivée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"La charte informatique est-elle remise et acceptée ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les collaborateurs savent-ils signaler un phishing ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les équipes techniques reçoivent-elles une formation spécifique ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les règles de télétravail sont-elles documentées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les appareils personnels sont-ils encadrés ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les outils d’IA autorisés sont-ils définis ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les données interdites dans l’IA sont-elles explicitées ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les départs sont-ils coordonnés avec l’informatique ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+],
+[
+"Personnel",
+"Les collaborateurs connaissent-ils les règles de confidentialité en déplacement ?",
+"ISO/IEC 27001:2022 / ANSSI - à qualifier"
+]
+]
+}
