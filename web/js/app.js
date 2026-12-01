@@ -25,13 +25,14 @@ import exportsView from './views/exports.js';
 import docs from './views/docs.js';
 import xref from './views/xref.js';
 import notes from './views/notes.js';
+import veille from './views/veille.js';
 
 const VIEWS = [
   { g: 'Pilotage', v: [home, summary, graphs, notes] },
   { g: 'Client', v: [clients, people, profile] },
   { g: 'Conformité', v: [audit, xref, advice, docs, proofs] },
   { g: 'Risques & actions', v: [risks, actions, kanban] },
-  { g: 'Système d’information', v: [map] },
+  { g: 'Système d’information', v: [map, veille] },
   { g: 'Livrables', v: [exportsView] },
 ];
 const ALL = VIEWS.flatMap((x) => x.v);

@@ -60,6 +60,8 @@ export async function seedDemoFull() {
   notes.forEach(([titre, texte], i) => (S.db.notes ||= []).push({ id: nid('note'), clientId: id, titre, texte, epingle: i === 0, creeLe: stampNow(), modifieLe: stampNow(), modifieIso: new Date(Date.now() - i * 3600e3).toISOString() }));
 
   S.db.ui = S.db.ui || {}; S.db.ui.demoInit = todayISO();
+  // Veille sécurité : technologies déclarées pour le rapprochement avec les alertes
+  (S.db.veille ||= {})[id] = { tech: ['Windows Server 2022', 'Microsoft Exchange', 'OpenSSH', 'Java (applications métier)', 'nginx (portail fournisseurs)'], absent: ['Citrix', 'Ivanti', 'SonicWall'], marks: {} };
   commit();
   return id;
 }

@@ -25,5 +25,8 @@ export const api = {
   quit: () => fetch('/api/quit', { method: 'POST', headers: H }).then(j),
   ping: () => fetch('/api/ping', { method: 'POST', headers: H }).catch(() => {}),
   llm: (url, key, body) => fetch('/api/llm', { method: 'POST', headers: H, body: JSON.stringify({ url, key, body }) }).then(j),
+  veille: () => fetch('/api/veille', { headers: H }).then(j),
+  veilleRefresh: () => fetch('/api/veille/refresh', { method: 'POST', headers: H }).then(j),
+  veilleConfig: (enabled) => fetch('/api/veille/config', { method: 'PUT', headers: H, body: JSON.stringify({ enabled }) }).then(j),
   log: (m) => fetch('/api/log', { method: 'POST', headers: H, body: m }).catch(() => {}),
 };

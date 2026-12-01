@@ -34,7 +34,7 @@ export const subscribe = (fn) => { subs.add(fn); return () => subs.delete(fn); }
 export const emit = () => subs.forEach((f) => f());
 
 export function emptyDB() {
-  return { v: 2, seq: {}, clients: [], controls: [], history: [], proofs: [], attach: [], risks: [], actions: [], personas: [], profile: {}, nodes: [], edges: [], groups: [], catalog: [], docs: [], dfiles: [], dfolders: [], soa: {}, audit: [], notes: [], ui: {} };
+  return { v: 2, seq: {}, clients: [], controls: [], history: [], proofs: [], attach: [], risks: [], actions: [], personas: [], profile: {}, nodes: [], edges: [], groups: [], catalog: [], docs: [], dfiles: [], dfolders: [], soa: {}, audit: [], notes: [], veille: {}, ui: {} };
 }
 export async function loadDB() {
   const { data, rev } = await api.loadDB();
@@ -115,6 +115,7 @@ export function deleteClient(id) {
   d.actions.filter((a) => a.clientId === id).forEach((a) => (String(a.description || '').match(/data-file="([a-f0-9]{32}\.elp)"/g) || []).forEach((m) => files.push(m.slice(11, -1))));
   for (const k of ['controls', 'history', 'proofs', 'attach', 'risks', 'actions', 'personas', 'nodes', 'edges', 'groups', 'catalog', 'docs', 'dfiles', 'dfolders', 'notes']) d[k] = (d[k] || []).filter((x) => x.clientId !== id);
   delete d.profile[id];
+  if (d.veille) delete d.veille[id];
   d.clients = d.clients.filter((c) => c.id !== id);
   setClient(d.clients[0] ? d.clients[0].id : null);
   commit();
