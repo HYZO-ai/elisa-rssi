@@ -2,8 +2,10 @@
 import { h, debounce, stamp } from '../util.js';
 import { icon } from '../icons.js';
 import { S, nid, commit, client } from '../store.js';
-import { toast, btn, ibtn, seg, empty, confirmBox } from '../ui.js';
+import { toast, btn, ibtn, seg, empty, confirmBox, modal, toggle } from '../ui.js';
 import { localSummary } from '../notesum.js';
+import { notesText, notesHTML, notesFilename } from '../notesexport.js';
+import { exportPDF, exportText, logoDataURL } from '../reports.js';
 
 let selId = null, scope = 'client', q = '', sumScope = 'note';
 const folded = new Set(); // rubriques repliées
@@ -19,6 +21,31 @@ function addNote(texte) {
   const now = new Date();
   const n = { id: nid('note'), clientId: cid(), titre: titleOf(texte), texte, epingle: false, creeLe: stamp(), modifieLe: stamp(), modifieIso: now.toISOString() };
   all().push(n); commit(); return n;
+}
+
+// Popup d'export : « Exporter en » → PDF ou fichier texte
+function openExport(cur, shown, label) {
+  let what = cur ? 'note' : 'list', withSum = true;
+  const pick = () => (what === 'note' && cur ? [cur] : shown);
+  const clientName = (n) => (n.clientId != null ? ((S.db.clients.find((x) => x.id === n.clientId) || {}).nom || '') : '');
+  const opts = () => { const ns = pick(); return { ns, title: ns.length === 1 ? ns[0].titre || 'Note' : `Notes — ${label}`, file: ns.length === 1 ? ns[0].titre : label }; };
+  const big = (ic, t, sub, onClick) => h('button.xbig', { type: 'button', onclick: onClick }, h('span', { html: icon(ic) }), h('b', t), h('small', sub));
+  let m;
+  const run = async (kind) => {
+    const { ns, title, file } = opts();
+    if (!ns.length) return toast('Aucune note à exporter', 'err');
+    m.close();
+    if (kind === 'pdf') await exportPDF(async () => notesHTML(ns, { title, clientName, summary: withSum, logo: await logoDataURL().catch(() => '') }), notesFilename(file, 'pdf'));
+    else await exportText(notesText(ns, { title, clientName, summary: withSum }), notesFilename(file, 'txt'));
+  };
+  const sumT = toggle(true, (v) => { withSum = v; });
+  const body = h('div.stack', { style: { gap: '14px' } },
+    h('div.field', h('label', 'Notes à exporter'), seg([...(cur ? [{ value: 'note', label: 'Note ouverte' }] : []), { value: 'list', label: `Liste affichée (${shown.length})` }], what, (v) => { what = v; })),
+    h('div.toggle-row', sumT, h('b', 'Ajouter le classement automatique (actions, décisions, échéances…)')),
+    h('div.field', h('label', 'Exporter en'), h('div.xbig-row',
+      big('file', 'PDF', 'Document mis en page', () => run('pdf')),
+      big('list', 'Fichier texte', '.txt lisible partout', () => run('txt')))));
+  m = modal({ title: 'Exporter les notes', body, actions: [{ label: 'Annuler', onClick: () => null }] });
 }
 
 export default {
@@ -46,7 +73,7 @@ export default {
       quick,
       h('div.row', { style: { gap: '8px', margin: '14px 0 8px', alignItems: 'center' } }, search, btn('', { sm: true, icon: 'plus', title: 'Nouvelle note vide', onClick: () => { const n = addNote(''); selId = n.id; ctx.rerender(); setTimeout(() => { const t = document.querySelector('.nedit'); t && t.focus(); }, 50); } })),
       c ? seg([{ value: 'client', label: c.nom.length > 18 ? c.nom.slice(0, 17) + '…' : c.nom }, { value: 'all', label: 'Toutes' }], scope, (v) => { scope = v; selId = null; ctx.rerender(); }) : h('div.hint', 'Notes générales (aucun client sélectionné)'),
-      h('div.hint', { style: { margin: '8px 2px 6px' } }, `${shown.length} note(s)`), list);
+      h('div.row', { style: { justifyContent: 'space-between', alignItems: 'center', margin: '8px 2px 6px' } }, h('span.hint', `${shown.length} note(s)`), btn('Exporter', { sm: true, icon: 'download', title: 'Exporter en PDF ou en fichier texte', onClick: () => openExport(cur, shown, scope === 'all' || !c ? 'Toutes' : c.nom) })), list);
 
     // ---------- centre : note ouverte ----------
     let center;
