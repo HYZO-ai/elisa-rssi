@@ -20,7 +20,7 @@ import (
 //go:embed web
 var webFS embed.FS
 
-const appVersion = "5.13.0"
+const appVersion = "5.13.1"
 const appDate = "2026-12-01" // date de la version : à mettre à jour avec appVersion et VERSION.txt
 
 type instanceInfo struct {

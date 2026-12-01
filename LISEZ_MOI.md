@@ -1,4 +1,4 @@
-# ELISA 5.13 — Pilotage RSSI
+# ELISA 5.13.1 — Pilotage RSSI
 
 **ELISA** — Enterprise Leadership, Intelligence, Security & Assurance.
 © 2026 ELISA. Tous droits réservés.
@@ -64,6 +64,7 @@ Compte ▸ Sécurité ▸ « Réinitialiser… » : efface toutes les données d
 En cas de problème au démarrage : `ELISA_donnees\ELISA_erreurs.log` (mode portable) ou `%APPDATA%\ELISA\ELISA_erreurs.log` (mode installé). Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » (exécutable non signé) : « Informations complémentaires » ▸ « Exécuter quand même », ou débloquer le zip avant de le décompresser (Propriétés ▸ Débloquer).
 
 ## Versions
+- **5.13.1** : export des notes : choix « Cette note » ou « Toutes les notes de la liste », avec rappel du filtre appliqué.
 - **5.13** : veille sécurité (6 sources, dédoublonnage, note sur 10, rapprochement avec le SI) ; export des notes en PDF et en texte.
 - **5.12** : client d'exemple complet pré-chargé au premier lancement.
 - **5.11** : version portable (données à côté de l'exécutable, dossier déplaçable).
