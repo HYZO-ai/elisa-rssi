@@ -1,0 +1,20 @@
+# Binaires et ressources générées
+ELISA.exe
+*.exe
+rsrc_windows_amd64.syso
+
+# Données locales (ne jamais publier)
+ELISA_donnees/
+*.enc
+*.elp
+*.elbk
+master.key
+auth.json
+settings.json
+instance.json
+ELISA_erreurs.log
+
+# Divers
+testdata/fuzz/
+.DS_Store
+Thumbs.db
