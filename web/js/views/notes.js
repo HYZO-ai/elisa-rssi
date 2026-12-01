@@ -38,9 +38,12 @@ function openExport(cur, shown, label) {
     if (kind === 'pdf') await exportPDF(async () => notesHTML(ns, { title, clientName, summary: withSum, logo: await logoDataURL().catch(() => '') }), notesFilename(file, 'pdf'));
     else await exportText(notesText(ns, { title, clientName, summary: withSum }), notesFilename(file, 'txt'));
   };
+  const filtre = [label === 'Toutes' ? 'notes de tous les clients' : `notes du client « ${label} »`, q.trim() && `correspondant à la recherche « ${q.trim()} »`].filter(Boolean).join(', ');
+  const helpText = () => (what === 'note' && cur ? `Uniquement « ${cur.titre} », la note ouverte au centre.` : `Les ${shown.length} note(s) visibles à gauche : ${filtre}.`);
+  const help = h('div.hint', { style: { marginTop: '6px', fontSize: '12px' } }, helpText());
   const sumT = toggle(true, (v) => { withSum = v; });
   const body = h('div.stack', { style: { gap: '14px' } },
-    h('div.field', h('label', 'Notes à exporter'), seg([...(cur ? [{ value: 'note', label: 'Note ouverte' }] : []), { value: 'list', label: `Liste affichée (${shown.length})` }], what, (v) => { what = v; })),
+    h('div.field', h('label', 'Notes à exporter'), seg([...(cur ? [{ value: 'note', label: 'Cette note' }] : []), { value: 'list', label: `Toutes les notes de la liste (${shown.length})` }], what, (v) => { what = v; help.textContent = helpText(); }), help),
     h('div.toggle-row', sumT, h('b', 'Ajouter le classement automatique (actions, décisions, échéances…)')),
     h('div.field', h('label', 'Exporter en'), h('div.xbig-row',
       big('file', 'PDF', 'Document mis en page', () => run('pdf')),
