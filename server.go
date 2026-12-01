@@ -261,6 +261,45 @@ func (a *App) routes(static fs.FS) http.Handler {
 		w.Write(raw)
 	})
 
+	// Veille sécurité : alertes publiques collectées par le service local (aucune donnée client transmise)
+	api("/api/veille", true, func(w http.ResponseWriter, r *http.Request) {
+		if a.veille == nil {
+			jsonOut(w, 503, map[string]any{"error": "veille indisponible"})
+			return
+		}
+		jsonOut(w, 200, a.veille.state())
+	})
+	api("/api/veille/refresh", true, func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost || a.veille == nil {
+			w.WriteHeader(405)
+			return
+		}
+		if !a.veille.enabled() {
+			jsonOut(w, 400, map[string]any{"error": "La veille est désactivée."})
+			return
+		}
+		if err := a.veille.requestRefresh(); err != nil {
+			jsonOut(w, 429, map[string]any{"error": err.Error()})
+			return
+		}
+		jsonOut(w, 200, map[string]any{"ok": true})
+	})
+	api("/api/veille/config", true, func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPut || a.veille == nil {
+			w.WriteHeader(405)
+			return
+		}
+		var in struct {
+			Enabled bool `json:"enabled"`
+		}
+		if !readJSON(w, r, &in, 1<<10) {
+			return
+		}
+		a.veille.setEnabled(in.Enabled)
+		logf("[veille] %s", map[bool]string{true: "activée", false: "désactivée"}[in.Enabled])
+		jsonOut(w, 200, map[string]any{"ok": true})
+	})
+
 	api("/api/proof", true, func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodPost:

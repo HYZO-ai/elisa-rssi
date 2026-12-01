@@ -1,6 +1,6 @@
 # ELISA — Pilotage RSSI
 
-**ELISA** (*Enterprise Leadership, Intelligence, Security & Assurance*) est une application Windows portable pour piloter la sécurité des systèmes d'information d'une ou plusieurs organisations : évaluation de conformité, correspondance entre référentiels, déclaration d'applicabilité ISO 27001, risques, plan d'action, cartographie du SI, registre documentaire, preuves, notes et livrables d'audit.
+**ELISA** (*Enterprise Leadership, Intelligence, Security & Assurance*) est une application Windows portable pour piloter la sécurité des systèmes d'information d'une ou plusieurs organisations : évaluation de conformité, correspondance entre référentiels, déclaration d'applicabilité ISO 27001, risques, plan d'action, cartographie du SI, registre documentaire, preuves, notes, veille sécurité et livrables d'audit.
 
 Elle tient en un seul exécutable, sans installation ni dépendance. Les données restent chiffrées sur le poste ou sur une clé USB.
 
@@ -32,7 +32,8 @@ Elle tient en un seul exécutable, sans installation ni dépendance. Les donnée
 | **Multi-référentiels** | Un contrôle évalué une fois alimente ISO 27001:2022, NIS2, DORA, ANSSI, CIS Controls v8 et EBIOS RM. |
 | **Traçable** | Journal d'audit chaîné par SHA-256, vérifié par l'application et par le serveur local. Toute réécriture est refusée. |
 | **Prêt à présenter** | Un client d'exemple complet est chargé au premier lancement. Le pack d'audit sort en un seul PDF au logo du client. |
-| **Hors ligne** | Aucun compte en ligne, aucune télémétrie. Seul l'assistant de la page Conseils, optionnel, interroge un service externe avec un contexte anonymisé. |
+| **Veille intégrée** | Alertes CERT-FR, CERT Santé, CCB, CERT-EU et CISA KEV regroupées sans doublon, notées sur 10 et rapprochées de la cartographie du client : concerné, à vérifier ou non concerné. |
+| **Local d'abord** | Aucun compte en ligne, aucune télémétrie. Seules sorties réseau : la veille (sites publics, liste fermée, aucune donnée client envoyée) et l'assistant optionnel de la page Conseils (contexte anonymisé). |
 
 ---
 
@@ -64,6 +65,7 @@ Elle tient en un seul exécutable, sans installation ni dépendance. Les donnée
   - **Classement automatique**, calculé sur le poste : points clés, actions à mener (avec responsable, priorité et date repérés), décisions, questions ouvertes, échéances, réunions, points d'attention, budget, idées, déjà fait.
   - **Repères compris** : `- [ ]`, `->`, `@nom`, `Nom :`, `Décidé :`, `?`, `!!`, des dates comme 15/12, jeudi, fin janvier ou T1, et les abréviations courantes (pb, rdv, asap, tbc, maj…).
   - **Plan d'action** : une action détectée s'y ajoute d'un clic.
+  - **Export** : bouton **Exporter** ▸ « Exporter en » **PDF** (document mis en page) ou **fichier texte**, pour la note ouverte ou la liste affichée, avec ou sans le classement automatique.
 
 ![Notes](docs/captures/notes.jpg)
 
@@ -108,6 +110,16 @@ Elle tient en un seul exécutable, sans installation ni dépendance. Les donnée
 
 ![Cartographie](docs/captures/cartographie.jpg)
 
+- **Veille sécurité** : les alertes de sécurité publiques, mises à jour toutes les heures et confrontées au SI du client.
+  - **Sources** (6) : CERT-FR alertes et avis, CERT Santé (ANS), CCB / CERT.be, CERT-EU, catalogue CISA KEV des failles activement exploitées. Scores CVSS récupérés auprès de la NVD (NIST).
+  - **Sans doublon** : une faille publiée par plusieurs sources (même CVE, ou alerte CERT-FR liée à son avis) forme une seule entrée qui liste toutes ses sources.
+  - **Classement** : date, type (alerte, avis, vulnérabilité), produit et technologie concernés (« F5 NGINX — serveur web / reverse proxy », « OpenSSH — accès distant SSH »…) et catégorie : réseau et périmètre, systèmes, protocoles et accès distant, serveurs web, applications métier, virtualisation et cloud, messagerie, postes, bases de données, identité, sécurité et sauvegarde, CI/CD, industriel et IoT.
+  - **Note sur 10** : CVSS le plus élevé des CVE de l'alerte, +1 si exploitation active (KEV ou source officielle), +0,5 si rançongiciel, plancher 8 pour une alerte CERT-FR en cours. Tant que le CVSS n'est pas publié, la note est estimée d'après le type de risque et signalée comme telle.
+  - **Concerné / À vérifier / Non concerné** : calculé sur le poste à partir des équipements, fabricants, flux et expositions de la cartographie, des réponses du profil et des technologies déclarées présentes ou absentes. Un équipement exposé à Internet est signalé. En cas de doute, l'alerte reste « À vérifier », jamais « Non concerné ».
+  - **Suivi** : statut manuel (Concerné, Non concerné, Traité) avec justification inscrite au journal, ajout au plan d'action en un clic avec priorité et échéance proposées, filtres (statut, catégorie, période, note, alertes CERT-FR, failles exploitées), recherche par produit, CVE ou référence.
+
+![Veille sécurité](docs/captures/veille.jpg)
+
 ### Livrables
 
 - **Rapport complet PDF** : couverture, sommaire, profil, cartographie, synthèse, contrôles et preuves, risques, plan d'action, recommandations, historique.
@@ -140,6 +152,7 @@ flowchart LR
     S --> K[Clé maître<br/>déverrouillée par le mot de passe]
     K --> D[(ELISA_donnees<br/>base, preuves, état<br/>chiffrés AES-256-GCM)]
     S --> P[Moteur PDF isolé<br/>Edge / Chrome headless]
+    S -- HTTPS, liste fermée --> V[Veille : CERT-FR, CERT Santé,<br/>CCB, CERT-EU, CISA KEV, NVD]
 ```
 
 1. **Lancement** : `ELISA.exe` démarre un serveur HTTP local sur `127.0.0.1`, sur un port aléatoire, avec un jeton de lancement aléatoire. Il ouvre ensuite l'interface dans une fenêtre Edge ou Chrome en mode application. Une seule instance tourne à la fois : un second lancement rouvre simplement la fenêtre.
@@ -148,6 +161,7 @@ flowchart LR
 4. **Verrouillage** : en manuel, après inactivité ou à expiration de la session, la clé est effacée de la mémoire du serveur et le mot de passe est redemandé.
 5. **Fermeture** : à la fermeture de la fenêtre, ELISA crée une sauvegarde chiffrée (les 20 dernières sont conservées) puis s'arrête.
 6. **Exports PDF** : ils sont produits par le moteur du navigateur en mode headless. Une politique de sécurité injectée y interdit scripts, fichiers locaux et accès réseau.
+7. **Veille** : toutes les heures, le serveur local interroge les flux publics des CERT, regroupe les publications par CVE, puis complète progressivement les scores CVSS auprès de la NVD (5 requêtes par 30 s). Le résultat est mis en cache dans `veille_cache.json` (informations publiques uniquement). Le rapprochement avec l'inventaire du client se fait dans l'interface : aucune donnée client ne sort du poste.
 
 **Technologies** : Go (bibliothèque standard uniquement, aucune dépendance tierce) pour le serveur, le chiffrement et les sauvegardes. JavaScript natif (modules ES, sans framework) pour l'interface. Windows DPAPI en mode installé.
 
@@ -166,6 +180,7 @@ flowchart LR
 | **Intégrité** | Journal d'audit chaîné par SHA-256, vérifié côté client et serveur. Un fichier d'état chiffré détecte une base remplacée par une version plus ancienne. |
 | **Entrées et sorties** | Assainissement HTML des éditeurs, neutralisation des formules dans les CSV, limites sur les archives restaurées (anti « bombe zip »), journal technique protégé contre l'injection de lignes, réglages en liste blanche. |
 | **PDF** | Rendu isolé : ni script, ni fichier local, ni réseau. |
+| **Veille** | Requêtes HTTPS sortantes vers une liste fermée de domaines, redirections hors liste refusées, TLS 1.2 minimum, tailles et délais bornés, liens affichés filtrés. Aucune donnée client transmise. Désactivable. Proxy : variables d'environnement ou proxy système Windows. |
 | **Assistant (optionnel)** | Https obligatoire, adresses internes et de métadonnées refusées, contexte anonymisé (jamais le nom du client, des personnes ni des équipements). |
 
 Références utilisées : OWASP ASVS 4.0.3, OWASP Top 10, NIST SP 800-63B et 800-132, guide d'hygiène informatique de l'ANSSI.
@@ -232,6 +247,7 @@ Les tests comprennent :
 ├── backup.go, autobackup.go, portable.go  Sauvegardes, restauration, sauvegarde récurrente, archives portables
 ├── audit.go                               Vérification serveur du journal chaîné
 ├── browser.go, portablemode.go            Fenêtre Edge/Chrome, rendu PDF isolé, mode portable
+├── veille.go, veillekb.go                 Veille : collecte, dédoublonnage, notation, base de classement des produits
 ├── dpapi_*.go, platform_*.go              Spécificités Windows (DPAPI, dialogue de dossier)
 ├── web/                                   Interface (HTML, CSS, modules JavaScript, catalogue des contrôles)
 │   └── js/views/                          Un module par écran
@@ -248,6 +264,7 @@ Les tests comprennent :
 - **Exécutable non signé** : Windows SmartScreen peut afficher un avertissement au premier lancement (voir [Démarrage rapide](#démarrage-rapide)).
 - **Correspondances et modèles indicatifs** : les correspondances entre référentiels et les modèles de documents sont des bases de travail, à valider par le RSSI. Les libellés des exigences sont des résumés, pas le texte des normes.
 - **Un seul compte local** : pas de multi-utilisateur ni de double authentification.
+- **Veille** : nécessite un accès Internet en HTTPS vers les sites des CERT. Les scripts de configuration automatique de proxy (PAC) ne sont pas pris en charge. Le statut « concerné » est une aide à la décision : la version réellement déployée reste à vérifier.
 - **Assistant de la page Conseils** : il dépend d'un service externe gratuit. S'il est injoignable, ELISA répond avec son analyse locale.
 
 ---

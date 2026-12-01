@@ -20,7 +20,7 @@ import (
 //go:embed web
 var webFS embed.FS
 
-const appVersion = "5.12.1"
+const appVersion = "5.13.0"
 const appDate = "2026-12-01" // date de la version : à mettre à jour avec appVersion et VERSION.txt
 
 type instanceInfo struct {
@@ -76,6 +76,10 @@ func main() {
 		}
 	}()
 	app.autoLoad()
+	app.veille = newVeille(dir)
+	vctx, vstop := context.WithCancel(context.Background())
+	defer vstop()
+	go app.veille.loop(vctx)
 	go app.autoLoop()
 	go app.keyJanitor()
 	go app.watchdog()
@@ -112,6 +116,7 @@ type App struct {
 	shutdown func()
 	once     sync.Once
 	ab       autoBackup
+	veille   *veille
 }
 
 func (a *App) wait() {
