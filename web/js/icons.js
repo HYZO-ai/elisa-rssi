@@ -27,6 +27,7 @@ const P = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"/>',
   edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  chevu: '<path d="m6 15 6-6 6 6"/>',
   chevd: '<path d="m6 9 6 6 6-6"/>',
   chevr: '<path d="m9 6 6 6-6 6"/>',
   chevl: '<path d="m15 6-6 6 6 6"/>',
@@ -37,6 +38,9 @@ const P = {
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
   zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/>',
   zoomout: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5"/>',
+  hypervisor: '<rect x="3.5" y="3.5" width="17" height="6" rx="1.6"/><rect x="5.5" y="12" width="5.5" height="4" rx="1"/><rect x="13" y="12" width="5.5" height="4" rx="1"/><path d="M8.2 9.5V12M15.8 9.5V12M3.5 20h17"/>',
+  maximize: '<path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/>',
+  minimize: '<path d="M20 10h-6V4M4 14h6v6M14 10l6.5-6.5M10 14l-6.5 6.5"/>',
   fit: '<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>',
   grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -84,7 +88,7 @@ const P = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',
 };
-export const MAP_ICON_NAMES = ['server','firewall','cloud','router','switch','laptop','monitor','app','cylinder','harddrive','truck','cpu','globe','wifi','printer','camera','phone','building','shield','lock','key','vpn','users','user','database','network','box','layers','zap','tool','satellite','star','flag','heart'];
+export const MAP_ICON_NAMES = ['server','hypervisor','firewall','cloud','router','switch','laptop','monitor','app','cylinder','harddrive','truck','cpu','globe','wifi','printer','camera','phone','building','shield','lock','key','vpn','users','user','database','network','box','layers','zap','tool','satellite','star','flag','heart'];
 export function icon(name, size) {
   const s = size ? ` width="${size}" height="${size}"` : '';
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${s}>${P[name] || P.dot}</svg>`;

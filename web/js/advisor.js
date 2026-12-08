@@ -1,5 +1,5 @@
 // Conseiller RSSI : moteur d'expertise local (hors ligne) + modèle de langage optionnel (API compatible OpenAI : Ollama, LM Studio…)
-import { S, client, metrics, domainStats, risksOf, actionsOf, controlsOf, nodesOf, edgesOf, riskScore, ST, isNA } from './store.js';
+import { S, client, metrics, domainStats, risksOf, actionsOf, controlsOf, nodesOf, edgesOf, riskScore, ST, isNA, findIPs } from './store.js';
 import { isOverdue } from './util.js';
 import { api } from './api.js';
 
@@ -27,7 +27,7 @@ export function gather() {
     fw: nodes.some((n) => n.kind === 'Pare-feu' || has(/firewall|fortigate|palo|pfsense|stormshield|checkpoint/i, t(n))),
     backup: nodes.some((n) => n.kind === 'Sauvegarde' || has(/veeam|backup|sauvegarde|acronis|commvault|rubrik|cohesity/i, t(n))),
     ot: nodes.filter((n) => n.kind === 'OT / industriel'), ad: nodes.some((n) => n.kind === 'AD / IAM' || has(/active directory|entra|azure ad|ldap/i, t(n))),
-    cloud: nodes.filter((n) => n.kind === 'Cloud'), servers: nodes.filter((n) => /serveur|datacenter|base de donn/i.test(n.kind)), vendorsNames: [...new Set(nodes.map((n) => n.vendor).filter(Boolean))].slice(0, 8),
+    cloud: nodes.filter((n) => n.kind === 'Cloud'), servers: nodes.filter((n) => /serveur|hyperviseur|datacenter|base de donn/i.test(n.kind)), vendorsNames: [...new Set(nodes.map((n) => n.vendor).filter(Boolean))].slice(0, 8),
   };
   const ans = { mfa: pf(/mfa/i), edr: pf(/edr|antivirus/i), offline: pf(/hors ligne|immuable/i), restore: pf(/test de restauration/i), rssi: pf(/rssi est-il/i), correctifs: pf(/correctifs/i), scans: pf(/scans de vuln/i), host: pf(/hébergement/i) };
   const neg = (x) => x && /^(non|aucun|jamais|pas |partiel)/i.test(x.a);
@@ -196,12 +196,14 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Masque tout ce qui identifie le client (nom, équipements, fabricants, personnes, scénarios, actions)
 export function scrub(text, X) {
   const names = [[X.c.nom, '[CLIENT]'], [X.c.ville, '[VILLE]'], [X.c.dsi, '[PERSONNE]']];
-  X.nodes.forEach((n) => { names.push([n.label, '[ÉQUIPEMENT]'], [n.vendor, '[FABRICANT]'], [n.zone, '[ZONE]']); });
+  X.nodes.forEach((n) => { names.push([n.label, '[ÉQUIPEMENT]'], [n.vendor, '[FABRICANT]'], [n.zone, '[ZONE]'], [n.role, '[RÔLE]']); (n.vms || []).forEach((v) => names.push([v.nom, '[VM]'])); });
   S.db.personas.filter((p) => p.clientId === X.cid).forEach((p) => names.push([p.nom, '[PERSONNE]']));
   X.risks.forEach((r) => names.push([r.scenario, '[RISQUE]']));
   X.acts.forEach((a) => names.push([a.action, '[ACTION]']));
   let out = String(text || '');
   names.filter(([n]) => n && String(n).trim().length >= 3).sort((a, b) => String(b[0]).length - String(a[0]).length).forEach(([n, ph]) => { out = out.replace(new RegExp(reEsc(String(n).trim()), 'gi'), ph); });
+  // Aucune adresse IP ne quitte le poste
+  findIPs(out).reverse().forEach(([a, b]) => { out = out.slice(0, a) + '[IP]' + out.slice(b); });
   return out;
 }
 const lvl = (sc) => (sc >= 20 ? 'critique' : sc >= 15 ? 'élevé' : sc >= 8 ? 'moyen' : 'faible');

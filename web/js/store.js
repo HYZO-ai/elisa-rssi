@@ -24,8 +24,8 @@ export const EXPOSURES = ['Interne', 'Internet', 'VPN', 'Prestataire', 'Inconnue
 export const EDGE_STYLES = ['Simple', 'Double', 'Pointillé', 'Gras'];
 export const EDGE_ARROWS = ['Aucune', 'Fin', 'Début', 'Deux sens'];
 export const GROUP_KINDS = ['VLAN', 'Site', 'Datacenter', 'Zone de confiance', 'Autre'];
-export const NODE_PALETTE = { 'Pare-feu': '#ffdfb0', 'Cloud': '#d4e6ff', 'AD / IAM': '#f4d4ff', 'Sauvegarde': '#d2f0d2', 'Datacenter': '#d8e4e9', 'Serveur': '#e3e7f4', 'OT / industriel': '#f7d3d3' };
-export const KIND_ICON = { 'Site': 'building', 'Datacenter': 'server', 'Cloud': 'cloud', 'Réseau': 'network', 'Pare-feu': 'firewall', 'Routeur': 'router', 'Switch': 'switch', 'Serveur': 'server', 'AD / IAM': 'key', 'Poste': 'laptop', 'Application': 'app', 'Base de données': 'cylinder', 'Sauvegarde': 'harddrive', 'Fournisseur': 'truck', 'OT / industriel': 'cpu', 'Autre': 'box' };
+export const NODE_PALETTE = { 'Hyperviseur': '#dfe9ff', 'Pare-feu': '#ffdfb0', 'Cloud': '#d4e6ff', 'AD / IAM': '#f4d4ff', 'Sauvegarde': '#d2f0d2', 'Datacenter': '#d8e4e9', 'Serveur': '#e3e7f4', 'OT / industriel': '#f7d3d3' };
+export const KIND_ICON = { 'Site': 'building', 'Datacenter': 'server', 'Cloud': 'cloud', 'Réseau': 'network', 'Pare-feu': 'firewall', 'Routeur': 'router', 'Switch': 'switch', 'Serveur': 'server', 'AD / IAM': 'key', 'Poste': 'laptop', 'Application': 'app', 'Base de données': 'cylinder', 'Sauvegarde': 'harddrive', 'Fournisseur': 'truck', 'OT / industriel': 'cpu', 'Hyperviseur': 'hypervisor', 'Autre': 'box' };
 
 // ---------- état global ----------
 export const S = { db: null, rev: 0, clientId: null, saving: false, dirty: false, onSave: () => {}, onError: () => {} };
@@ -34,7 +34,7 @@ export const subscribe = (fn) => { subs.add(fn); return () => subs.delete(fn); }
 export const emit = () => subs.forEach((f) => f());
 
 export function emptyDB() {
-  return { v: 2, seq: {}, clients: [], controls: [], history: [], proofs: [], attach: [], risks: [], actions: [], personas: [], profile: {}, nodes: [], edges: [], groups: [], catalog: [], docs: [], dfiles: [], dfolders: [], soa: {}, audit: [], notes: [], veille: {}, ui: {} };
+  return { v: 2, seq: {}, clients: [], controls: [], history: [], proofs: [], attach: [], risks: [], actions: [], personas: [], profile: {}, nodes: [], edges: [], groups: [], maps: [], catalog: [], docs: [], dfiles: [], dfolders: [], soa: {}, audit: [], notes: [], veille: {}, ui: {} };
 }
 export async function loadDB() {
   const { data, rev } = await api.loadDB();
@@ -113,7 +113,7 @@ export function deleteClient(id) {
   const files = [...d.proofs, ...d.attach, ...(d.dfiles || [])].filter((p) => p.clientId === id).map((p) => p.fichier);
   (d.docs || []).filter((x) => x.clientId === id).forEach((x) => [x.html, ...(x.versions || []).map((v) => v.html)].forEach((t) => (String(t || '').match(/data-file="([a-f0-9]{32}\.elp)"/g) || []).forEach((m) => files.push(m.slice(11, -1)))));
   d.actions.filter((a) => a.clientId === id).forEach((a) => (String(a.description || '').match(/data-file="([a-f0-9]{32}\.elp)"/g) || []).forEach((m) => files.push(m.slice(11, -1))));
-  for (const k of ['controls', 'history', 'proofs', 'attach', 'risks', 'actions', 'personas', 'nodes', 'edges', 'groups', 'catalog', 'docs', 'dfiles', 'dfolders', 'notes']) d[k] = (d[k] || []).filter((x) => x.clientId !== id);
+  for (const k of ['controls', 'history', 'proofs', 'attach', 'risks', 'actions', 'personas', 'nodes', 'edges', 'groups', 'maps', 'catalog', 'docs', 'dfiles', 'dfolders', 'notes']) d[k] = (d[k] || []).filter((x) => x.clientId !== id);
   delete d.profile[id];
   if (d.veille) delete d.veille[id];
   d.clients = d.clients.filter((c) => c.id !== id);
@@ -304,15 +304,90 @@ export function quickReport(cid = S.clientId) {
 export const linesToText = (L) => L.map((l) => (l.t === 'h' ? '\n' + l.text : (l.sub ? '  ' : '') + l.text)).join('\n');
 
 // ---------- cartographie : utilitaires ----------
-export function nodeDims(n) {
-  const rows = nodeRows(n);
-  const w = Math.max(220, Math.min(450, Math.max(...rows.map((r) => r.length)) * 7.5 + 30));
-  return [w, Math.max(65, 28 + rows.length * 22)];
+export const OS_FAMILIES = ['Windows', 'Linux', 'Hyperviseur', 'Autre'];
+// Systèmes proposés par défaut ; eol = plus supporté par l'éditeur (état décembre 2026, modifiable dans la bibliothèque)
+export const OS_DEFAULTS = {
+  Windows: [['Windows Server 2025'], ['Windows Server 2022'], ['Windows Server 2019'], ['Windows Server 2016'], ['Windows Server 2012 R2', 1], ['Windows Server 2012', 1], ['Windows Server 2008 R2', 1], ['Windows Server 2008', 1], ['Windows Server 2003', 1], ['Windows 11'], ['Windows 10 LTSC 2021'], ['Windows 10 LTSC 2019'], ['Windows 10 (22H2)', 1], ['Windows 8.1', 1], ['Windows 7', 1], ['Windows XP', 1]],
+  Linux: [['Debian 13'], ['Debian 12'], ['Debian 11', 1], ['Debian 10', 1], ['Ubuntu 24.04 LTS'], ['Ubuntu 22.04 LTS'], ['Ubuntu 20.04 LTS', 1], ['Ubuntu 18.04 LTS', 1], ['Red Hat Enterprise Linux 9'], ['Red Hat Enterprise Linux 8'], ['Red Hat Enterprise Linux 7', 1], ['Rocky Linux 9'], ['Rocky Linux 8'], ['AlmaLinux 9'], ['AlmaLinux 8'], ['CentOS Stream 9'], ['CentOS 8', 1], ['CentOS 7', 1], ['SUSE Linux Enterprise 15'], ['openSUSE Leap 15.6'], ['Oracle Linux 9'], ['Oracle Linux 8'], ['Amazon Linux 2023'], ['Amazon Linux 2', 1], ['Alpine Linux'], ['Fedora'], ['Kali Linux']],
+  Hyperviseur: [['VMware ESXi 8.0'], ['VMware ESXi 7.0', 1], ['VMware ESXi 6.7', 1], ['VMware ESXi 6.5', 1], ['Proxmox VE 9'], ['Proxmox VE 8'], ['Proxmox VE 7', 1], ['Microsoft Hyper-V (Windows Server 2022)'], ['Microsoft Hyper-V (Windows Server 2019)'], ['XCP-ng 8.3'], ['Nutanix AHV']],
+  Autre: [['macOS'], ['FreeBSD'], ['pfSense'], ['OPNsense'], ['FortiOS'], ['Cisco IOS / IOS XE'], ['Android'], ['iOS'], ['Autre']],
+};
+// Bibliothèque des systèmes (commune à tous les clients) : { famille: [{ name, eol }] }
+export function osLib() {
+  if (!S.db.oslib || typeof S.db.oslib !== 'object') S.db.oslib = Object.fromEntries(OS_FAMILIES.map((f) => [f, OS_DEFAULTS[f].map(([name, eol]) => ({ name, eol: !!eol }))]));
+  OS_FAMILIES.forEach((f) => { if (!Array.isArray(S.db.oslib[f])) S.db.oslib[f] = []; });
+  return S.db.oslib;
 }
+export const osNames = (family) => (osLib()[family] || []).map((o) => o.name);
+export function osIsEOL(name) {
+  const v = String(name || '').trim().toLowerCase(); if (!v) return false;
+  return OS_FAMILIES.some((f) => (osLib()[f] || []).some((o) => o.eol && o.name.toLowerCase() === v));
+}
+export const OS_KINDS = ['Serveur', 'Poste', 'Hyperviseur'];
+export const VM_FIELDS = [{ k: 'nom', l: 'Nom' }, { k: 'ip', l: 'IP' }, { k: 'os', l: 'OS' }];
+export const vmFieldsOf = (n) => (Array.isArray(n.vmFields) && n.vmFields.length ? n.vmFields : VM_FIELDS);
+export const vmOutdated = (vm) => !!(vm && (vm.outdated || osIsEOL(vm.os)));
+export const nodeOutdated = (n) => !!(n && (n.outdated || osIsEOL(n.osVersion)));
+
+// ---------- cartographies multiples ----------
+export const mapsOf = (cid = S.clientId) => (S.db.maps || []).filter((x) => x.clientId === cid);
+// Garantit au moins une cartographie et rattache les éléments existants à la première
+export function ensureMaps(cid = S.clientId) {
+  if (!Array.isArray(S.db.maps)) S.db.maps = [];
+  let list = mapsOf(cid); let changed = false;
+  if (!list.length) { S.db.maps.push({ id: nid('map'), clientId: cid, name: 'Cartographie principale' }); list = mapsOf(cid); changed = true; }
+  const def = list[0].id; const ids = new Set(list.map((x) => x.id));
+  for (const k of ['nodes', 'edges', 'groups']) S.db[k].forEach((x) => { if (x.clientId === cid && !ids.has(x.mapId)) { x.mapId = def; changed = true; } });
+  return { list, changed };
+}
+export function currentMapId(cid = S.clientId) {
+  const { list } = ensureMaps(cid); S.db.ui.maps = S.db.ui.maps || {};
+  const cur = S.db.ui.maps[cid]; return list.some((x) => x.id === cur) ? cur : list[0].id;
+}
+export const setCurrentMap = (mid, cid = S.clientId) => { S.db.ui.maps = S.db.ui.maps || {}; S.db.ui.maps[cid] = mid; commit(true); };
+
+// ---------- adresses IP (IPv4, IPv6, CIDR, ports, jokers) ----------
+const V4 = /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|0?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|0?\d?\d|[x*])(?:\/(?:3[0-2]|[12]?\d))?(?::\d{1,5})?(?!\d|\.\d)/gi;
+const V6C = /(?<![0-9A-Za-z:.])(?:[0-9A-Fa-f]{0,4}:){2,7}(?:(?:\d{1,3}\.){3}\d{1,3}|[0-9A-Fa-f]{0,4})(?:%[\w.-]+)?(?:\/\d{1,3})?(?![0-9A-Za-z:.])/g;
+export function isIPv6(s) {
+  let a = String(s).replace(/\/\d{1,3}$/, '').replace(/%[\w.-]+$/, '');
+  if (!/[0-9A-Fa-f]/.test(a) || (a.match(/::/g) || []).length > 1) return false;
+  let tail = 0; const m4 = a.match(/:((?:\d{1,3}\.){3}\d{1,3})$/);
+  if (m4) { if (m4[1].split('.').some((o) => +o > 255)) return false; a = a.slice(0, -m4[1].length) + '0'; tail = 1; }
+  const parts = a.split('::');
+  const grp = (x) => (x === '' ? [] : x.split(':'));
+  const g = parts.flatMap(grp); if (g.some((x) => !/^[0-9A-Fa-f]{1,4}$/.test(x))) return false;
+  const n = g.length + tail;
+  return parts.length === 2 ? n <= 7 : n === 8;
+}
+// Renvoie les plages [début, fin] des adresses IP trouvées dans un texte
+export function findIPs(text) {
+  const t = String(text || ''), out = [];
+  for (const m of t.matchAll(V6C)) if (isIPv6(m[0])) out.push([m.index, m.index + m[0].length]);
+  for (const m of t.matchAll(V4)) { if (!out.some(([a, b]) => m.index < b && m.index + m[0].length > a)) out.push([m.index, m.index + m[0].length]); }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+export const hasIP = (text) => findIPs(text).length > 0;
+
 export function nodeRows(n) {
   const r = [String(n.label)];
-  [['Type', n.kind], ['Fabricant / Techno', n.vendor], ['VLAN', n.zone], ['Exposition', n.exposure]].forEach(([t, v]) => { if (String(v || '').trim()) r.push(`${t} : ${v}`); });
+  const os = n.osVersion || n.osFamily;
+  [['Type', n.kind], ['Rôle', n.role], [OS_KINDS.includes(n.kind) ? 'Modèle' : 'Fabricant / Techno', n.vendor], ['OS', os], ['IP', n.ip], ['VLAN', n.zone], ['Exposition', n.exposure]].forEach(([t, v]) => { if (String(v || '').trim()) r.push(`${t} : ${v}`); });
   return r;
+}
+export const vmRow = (n, vm) => vmFieldsOf(n).map((f) => String(vm?.[f.k] || '').trim()).filter(Boolean).join('  ·  ') || '—';
+export const isHyper = (n) => n && n.kind === 'Hyperviseur';
+// Taille naturelle (contenu) d'un équipement
+export function nodeNatural(n) {
+  const rows = nodeRows(n);
+  let w = Math.max(220, Math.min(450, Math.max(...rows.map((r) => r.length)) * 7.5 + 30));
+  let hh = Math.max(65, 28 + rows.length * 22);
+  if (isHyper(n)) { const vms = n.vms || []; w = Math.max(w, Math.min(520, Math.max(0, ...vms.map((v) => vmRow(n, v).length)) * 7 + 70)); hh += 14 + vms.length * 34 + 34; }
+  return [w, hh];
+}
+export function nodeDims(n) {
+  const [w, hh] = nodeNatural(n);
+  return [n.w > 0 ? n.w : w, n.h > 0 ? n.h : hh];
 }
 
 // ---------- données de démonstration ----------
@@ -330,14 +405,16 @@ export function seedDemo() {
   const acts = [['Déployer le MFA sur les accès VPN et la messagerie', 'Critique', 'Camille Renard', d(-6), 'En cours', 'Risque #2'], ['Isoler les sauvegardes de la production', 'Haute', 'Mehdi Haddad', d(12), 'En cours', 'Risque #1'], ['Rédiger et valider la PSSI', 'Haute', 'Camille Renard', d(30), 'À faire', ''], ['Réaliser un test de restauration complet', 'Haute', 'Mehdi Haddad', d(-14), 'À faire', 'Risque #1'], ['Cartographier les flux OT', 'Moyenne', 'Julien Moreau', d(45), 'Bloquée', 'Risque #5'], ['Campagne de sensibilisation phishing', 'Moyenne', 'Sophie Lambert', d(-30), 'Terminée', 'Risque #7'], ['Inventaire des prestataires critiques', 'Basse', 'Sophie Lambert', d(-3), 'Terminée', '']];
   acts.forEach(([action, priorite, responsable, echeance, statut, reference]) => S.db.actions.push({ id: nid('action'), clientId: id, action, priorite, responsable, echeance, statut, reference }));
   const N = (kind, label, vendor, zone, exposure, x, y) => { const o = { id: nid('node'), clientId: id, kind, label, vendor, zone, exposure, x, y, color: '', icon: '' }; S.db.nodes.push(o); return o; };
-  const g = { id: nid('group'), clientId: id, label: 'Site principal', kind: 'Site', x: 40, y: 30, w: 980, h: 560, color: '#dcebf6', icon: 'building' }; S.db.groups.push(g);
+  const g = { id: nid('group'), clientId: id, label: 'Site principal', kind: 'Site', x: 40, y: 30, w: 980, h: 790, color: '#dcebf6', icon: 'building' }; S.db.groups.push(g);
   const g2 = { id: nid('group'), clientId: id, label: 'VLAN Production OT', kind: 'VLAN', x: 1100, y: 330, w: 420, h: 260, color: '#f9e3e1', icon: '' }; S.db.groups.push(g2);
   const cloud = N('Cloud', 'Microsoft 365', 'Microsoft', 'SaaS', 'Internet', 1120, 60);
   const fw = N('Pare-feu', 'FortiGate 100F', 'Fortinet', 'DMZ', 'Internet', 400, 70);
   const sw = N('Switch', 'Cœur de réseau', 'HPE Aruba', 'VLAN 10', 'Interne', 430, 250);
   const ad = N('AD / IAM', 'Active Directory', 'Microsoft', 'VLAN 20', 'Interne', 90, 250);
-  const srv = N('Serveur', 'Cluster VMware', 'VMware', 'VLAN 20', 'Interne', 90, 430);
-  const bk = N('Sauvegarde', 'Veeam Backup', 'Veeam', 'VLAN 30', 'Interne', 440, 430);
+  const srv = N('Hyperviseur', 'Cluster VMware', 'Dell PowerEdge R750', 'VLAN 20', 'Interne', 90, 430);
+  Object.assign(srv, { ip: '10.0.20.5', role: 'Virtualisation des serveurs', osFamily: 'Hyperviseur', osVersion: 'VMware ESXi 7.0', vmFields: VM_FIELDS.map((f) => ({ ...f })), vms: [{ nom: 'SRV-ERP01', ip: '10.0.20.21', os: 'Windows Server 2019' }, { nom: 'SRV-FIC01', ip: '10.0.20.22', os: 'Windows Server 2012 R2' }, { nom: 'SRV-WEB01', ip: '10.0.20.30', os: 'Debian 12' }] });
+  Object.assign(fw, { ip: '10.0.0.1' }); Object.assign(ad, { ip: '10.0.20.10', kind: 'AD / IAM' });
+  const bk = N('Sauvegarde', 'Veeam Backup', 'Veeam', 'VLAN 30', 'Interne', 560, 470);
   const ot = N('OT / industriel', 'Automates ligne 2', 'Siemens', 'VLAN 90', 'Prestataire', 1150, 440);
   [[cloud, fw, 'VPN / HTTPS'], [fw, sw, ''], [sw, ad, ''], [sw, srv, ''], [sw, bk, 'Sauvegarde'], [sw, ot, 'Filtré']].forEach(([a, b, label]) => S.db.edges.push({ id: nid('edge'), clientId: id, source: 'n' + a.id, target: 'n' + b.id, label, color: '#667c91', style: label === 'Filtré' ? 'Pointillé' : 'Simple', arrow: label ? 'Fin' : 'Aucune' }));
   const pr = S.db.profile[id] = {};

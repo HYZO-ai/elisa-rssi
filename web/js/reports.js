@@ -85,12 +85,17 @@ export async function reportSections() {
   ph += '<p class="muted">Applicabilité NIS2 / DORA déclarée par le client ; qualification juridique à confirmer.</p>';
   S_('Profil client détaillé', ph);
   // Cartographie
-  const mm = model(); const nodes = mm.nodes;
+  const cidR = S.clientId; st.ensureMaps(cidR); const maps = st.mapsOf(cidR);
   let mh = '';
-  if (nodes.length || mm.groups.length) {
+  maps.forEach((mp) => {
+    const mm = model(cidR, mp.id); const nodes = mm.nodes; if (!nodes.length && !mm.groups.length) return;
     const sres = standaloneSVG(mm); const ser = sres ? new XMLSerializer().serializeToString(sres.svg).replace(/ width="\d+" height="\d+"/, '') : '';
-    mh += `<div class="map">${ser}</div><h3 class="g">Inventaire des équipements</h3><table class="t"><thead><tr><th>Équipement</th><th>Type</th><th>Technologie</th><th>VLAN</th><th>Exposition</th></tr></thead><tbody>${nodes.map((n) => `<tr><td><b>${esc(n.label)}</b></td><td>${esc(n.kind)}</td><td>${esc(n.vendor || '—')}</td><td>${esc(n.zone || '—')}</td><td>${esc(n.exposure || '—')}</td></tr>`).join('')}</tbody></table>`;
-  } else mh = '<p class="muted">Aucun équipement cartographié.</p>';
+    const osOf = (n) => n.osVersion || n.osFamily || '';
+    const rows = nodes.flatMap((n) => [`<tr><td><b>${esc(n.label)}</b>${st.nodeOutdated(n) ? ' <b style="color:#d70015">⚠ non à jour</b>' : ''}</td><td>${esc(n.kind)}</td><td>${esc(n.vendor || '—')}</td><td>${esc(osOf(n) || '—')}</td><td>${esc(n.zone || '—')}</td><td>${esc(n.exposure || '—')}</td></tr>`,
+      ...(st.isHyper(n) ? (n.vms || []).map((vm) => `<tr><td style="padding-left:7mm">↳ ${esc(st.vmRow(n, vm))}${st.vmOutdated(vm) ? ' <b style="color:#d70015">⚠ non à jour</b>' : ''}</td><td>Machine virtuelle</td><td>—</td><td>${esc(vm.os || '—')}</td><td>${esc(n.zone || '—')}</td><td>${esc(n.exposure || '—')}</td></tr>`) : [])]).join('');
+    mh += `${maps.length > 1 ? `<h3 class="g">${esc(mp.name)}</h3>` : ''}<div class="map">${ser}</div><h3 class="g">Inventaire des équipements${maps.length > 1 ? ' — ' + esc(mp.name) : ''}</h3><table class="t"><thead><tr><th>Équipement</th><th>Type</th><th>Technologie</th><th>OS</th><th>VLAN</th><th>Exposition</th></tr></thead><tbody>${rows}</tbody></table>`;
+  });
+  if (!mh) mh = '<p class="muted">Aucun équipement cartographié.</p>';
   S_('Cartographie du SI', mh);
   // Synthèse
   const sumRows = STATUSES.map((s) => ({ s, n: sc[s] }));

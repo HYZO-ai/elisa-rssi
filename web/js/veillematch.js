@@ -23,7 +23,7 @@ export function buildInventory({ nodes = [], edges = [], profile = {}, tech = []
   const entries = [];
   nodes.forEach((n) => {
     const label = [n.label, n.vendor && n.vendor !== n.label ? n.vendor : ''].filter(Boolean).join(' · ');
-    entries.push({ text: norm([n.label, n.vendor, n.kind].join(' ')), label: label || n.kind || 'Équipement', src: 'Cartographie', exposure: n.exposure || '', kind: n.kind || '' });
+    entries.push({ text: norm([n.label, n.vendor, n.kind, n.osVersion].join(' ')), label: label || n.kind || 'Équipement', src: 'Cartographie', exposure: n.exposure || '', kind: n.kind || '' });
   });
   edges.forEach((e) => { if (e.label && e.label.trim()) entries.push({ text: norm(e.label), label: 'Flux « ' + e.label.trim() + ' »', src: 'Cartographie (flux)', exposure: '', kind: '' }); });
   Object.entries(profile || {}).forEach(([q, a]) => {
