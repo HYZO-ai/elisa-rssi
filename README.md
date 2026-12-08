@@ -4,6 +4,9 @@
 
 Elle tient en un seul exécutable, sans installation ni dépendance. Les données restent chiffrées sur le poste ou sur une clé USB.
 
+> ### ⬇️ Télécharger la version portable : [**cliquer ici**](https://github.com/HYZO-ai/elisa-rssi/releases/latest/download/ELISA_Portable.zip)
+> Dernière version (`ELISA_Portable.zip`, Windows 10/11). Décompresser puis lancer `ELISA.exe`. Toutes les versions : [Releases](https://github.com/HYZO-ai/elisa-rssi/releases).
+
 ![Accueil](docs/captures/accueil.jpg)
 
 ---
@@ -39,7 +42,7 @@ Elle tient en un seul exécutable, sans installation ni dépendance. Les donnée
 
 ## Démarrage rapide
 
-1. Télécharger `ELISA_Portable.zip` depuis la page **Releases**.
+1. Télécharger [`ELISA_Portable.zip`](https://github.com/HYZO-ai/elisa-rssi/releases/latest/download/ELISA_Portable.zip) (dernière version), ou une version précise depuis la page **Releases**.
 2. *(Recommandé)* Clic droit sur le zip ▸ **Propriétés** ▸ cocher **Débloquer** ▸ OK. Sinon, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur », car l'exécutable n'est pas signé : choisir **Informations complémentaires** ▸ **Exécuter quand même**.
 3. Décompresser le dossier `ELISA` où vous voulez (Bureau, Documents, clé USB). Ne pas lancer depuis l'aperçu du zip.
 4. Double-cliquer sur `ELISA.exe`. L'interface s'ouvre dans une fenêtre Microsoft Edge (ou Google Chrome) sans barre d'adresse.
