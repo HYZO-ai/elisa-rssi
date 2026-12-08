@@ -230,6 +230,7 @@
 "Routeur",
 "Switch",
 "Serveur",
+"Hyperviseur",
 "AD / IAM",
 "Poste",
 "Application",
@@ -359,6 +360,7 @@
 "Routeur",
 "Réseau",
 "Serveur",
+"Hyperviseur",
 "Switch"
 ],
 "Détection et incidents": [
@@ -371,7 +373,8 @@
 "Cloud",
 "Datacenter",
 "Sauvegarde",
-"Serveur"
+"Serveur",
+"Hyperviseur"
 ],
 "Fournisseurs": [
 "Cloud",
@@ -381,7 +384,8 @@
 "Application",
 "Base de données",
 "Cloud",
-"Serveur"
+"Serveur",
+"Hyperviseur"
 ],
 "Personnel": [
 "AD / IAM",
