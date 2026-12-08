@@ -28,7 +28,7 @@ function vdata(cid = S.clientId) {
 function inventory() {
   const cid = S.clientId; if (cid == null) return null;
   const d = vdata();
-  return buildInventory({ nodes: nodesOf(cid), edges: S.db.edges.filter((e) => e.clientId === cid), profile: S.db.profile[cid] || {}, tech: d.tech, absent: d.absent });
+  return buildInventory({ nodes: nodesOf(cid).flatMap((n) => [n, ...(n.kind === 'Hyperviseur' ? (n.vms || []).filter((v) => v.nom || v.os).map((v) => ({ label: v.nom || 'VM', vendor: '', osVersion: v.os || '', kind: 'Machine virtuelle', exposure: n.exposure })) : [])]), edges: S.db.edges.filter((e) => e.clientId === cid), profile: S.db.profile[cid] || {}, tech: d.tech, absent: d.absent });
 }
 async function load() {
   if (!loading) loading = api.veille().then((r) => { st = r; err = null; }).catch((e) => { err = e.message; }).finally(() => { loading = null; });
