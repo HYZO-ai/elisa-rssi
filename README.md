@@ -106,7 +106,7 @@ Elle tient en un seul exécutable, sans installation ni dépendance. Les donnée
 
 ### Système d'information
 
-- **Cartographie** : équipements typés (pare-feu, serveurs, cloud, AD, sauvegarde, OT…), conteneurs (sites, VLAN), flux annotés, zoom, copier-coller, annulation, bibliothèque d'icônes. Export SVG et PNG, et intégration dans le rapport.
+- **Cartographie** : plusieurs cartes par client, en pleine fenêtre ou en plein écran. Équipements typés (pare-feu, serveurs, hyperviseurs avec leurs machines virtuelles, cloud, AD, sauvegarde, OT…) avec IP, rôle, OS et version ; panneau danger rouge pour un équipement non à jour ou un système plus supporté (liste des OS modifiable). Conteneurs (sites, VLAN) et équipements redimensionnables, couleurs libres, description interne invisible sur la carte, flux annotés, zoom, copier-coller, annulation, bibliothèque d'icônes. Export SVG et PNG public ou en diffusion restreinte, avec floutage optionnel des adresses IP (IPv4, IPv6, réseaux), et intégration dans le rapport.
 
 ![Cartographie](docs/captures/cartographie.jpg)
 
